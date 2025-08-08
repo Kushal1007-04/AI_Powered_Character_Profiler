@@ -10,18 +10,26 @@ import io
 from PIL import Image
 import colorgram
 import base64
-import os
 import random
 import asyncio
 import requests
 from io import BytesIO
 
+from dotenv import load_dotenv
+import os
+
+# Explicitly give the full path to your .env
+dotenv_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".env"))
+load_dotenv(dotenv_path=dotenv_path)
+
+
+
 
 # === CONFIGURE YOUR API KEY HERE ===
-API_KEY = "AIzaSyD99871Dv-4eR5P3IzXhx7dqbs6ceobVCI"
-ELEVENLABS_API_KEY = "sk_e151284399d27e6c551181f68697ceedf2496cd908b1387f"  # Replace with your actual key
-ELEVENLABS_VOICE_ID_MALE = "pqHfZKP75CvOlQylNhV4"      # Replace with actual voice ID
-ELEVENLABS_VOICE_ID_FEMALE = "Xb7hH8MSUJpSbSDYk0k2"  # Replace with actual voice ID
+API_KEY = os.getenv("API_KEY")
+ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY")
+ELEVENLABS_VOICE_ID_MALE = os.getenv("ELEVENLABS_VOICE_ID_MALE")      
+ELEVENLABS_VOICE_ID_FEMALE =  os.getenv("ELEVENLABS_VOICE_ID_FEMALE")
 
 app = FastAPI(title="Character Persona Profiler API")
 
@@ -834,7 +842,7 @@ from pydantic import BaseModel
 from typing import List, Optional
 
 client = OpenAI(
-    api_key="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",
+    api_key=os.getenv("OPENAI_API_KEY"),
     base_url="https://openrouter.ai/api/v1"
 )
 
