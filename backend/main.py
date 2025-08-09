@@ -26,7 +26,7 @@ load_dotenv(dotenv_path=dotenv_path)
 
 
 # === CONFIGURE YOUR API KEY HERE ===
-API_KEY = os.getenv("API_KEY")
+API_KEY = os.getenv("REACT_APP_API_KEY")
 ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY")
 ELEVENLABS_VOICE_ID_MALE = os.getenv("ELEVENLABS_VOICE_ID_MALE")      
 ELEVENLABS_VOICE_ID_FEMALE =  os.getenv("ELEVENLABS_VOICE_ID_FEMALE")

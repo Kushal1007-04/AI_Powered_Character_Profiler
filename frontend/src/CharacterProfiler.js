@@ -36,10 +36,11 @@ function CharacterProfiler() {
     formData.append('file', image);
 
     try {
+      console.log("API Key from env:", process.env.REACT_APP_API_KEY);
       const response = await fetch('http://localhost:8000/analyze-character/', {
         method: 'POST',
         headers: {
-          'x-api-key': 'AIzaSyD99871Dv-4eR5P3IzXhx7dqbs6ceobVCI'
+          'x-api-key': process.env.REACT_APP_API_KEY
         },
         body: formData,
       });
@@ -77,11 +78,12 @@ function CharacterProfiler() {
     setChatInput("");
   
     try {
+      console.log("API Key from env:", process.env.REACT_APP_API_KEY);
       const response = await fetch("http://localhost:8000/chat-character/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-api-key": "AIzaSyD99871Dv-4eR5P3IzXhx7dqbs6ceobVCI"
+          "x-api-key": process.env.REACT_APP_API_KEY
         },
         body: JSON.stringify({
           profile: result.profile,
@@ -116,11 +118,12 @@ function CharacterProfiler() {
                       fashion.includes("pastel");
 
       // Call backend to generate voice
+      console.log("API Key from env:", process.env.REACT_APP_API_KEY);
       const response = await fetch("http://localhost:8000/generate-voice/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-api-key": "AIzaSyD99871Dv-4eR5P3IzXhx7dqbs6ceobVCI" // Same as other endpoints
+          "x-api-key": process.env.REACT_APP_API_KEY// Same as other endpoints
         },
         body: JSON.stringify({
           text: text,
